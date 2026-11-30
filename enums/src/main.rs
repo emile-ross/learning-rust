@@ -77,10 +77,21 @@ fn main()
                     state = ParsingStates::UndefinedSearch;
                 }
             },
+            ParsingStates::UndefinedSearch => {
+            }
             ParsingStates::LetterSearch => {
                 get_letter(&data_ch, arg.clone())
             }, 
-            ParsingStates::IndexSearch => data_idx = arg.parse::<usize>().expect("Invalid integer"),
+            ParsingStates::IndexSearch => { 
+                data_idx = arg.parse::<usize>().expect("Invalid integer");
+                match prev_flag_type {
+                    Flag::Strict => println!("Strict"),
+                    Flag::Excludes => println!("Excludes"),
+                    Flag::Includes => println!("Includes"),
+                    Flag::Absent => println!("Absent"),
+                    Flag::Unknown => println!("Unknown flag")
+                }
+            },
             ParsingStates::FlagSearch => println!("Broken logic (state is FlagSearch)\n"), 
         
             ParsingStates::ListSearch => {
