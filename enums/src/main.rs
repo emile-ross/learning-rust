@@ -74,10 +74,12 @@ fn main()
                 else if arg == "--release" || arg == "--version"
                 {
                     /* return the version number */
+                    println!("wordle-solver version {}", env!("CARGO_PKG_VERSION"));
                     state = ParsingStates::UndefinedSearch;
                 }
             },
             ParsingStates::UndefinedSearch => {
+
             }
             ParsingStates::LetterSearch => {
                 get_letter(&data_ch, arg.clone())
@@ -106,7 +108,7 @@ fn main()
 }
 
 
-fn get_letter(data_ch: &char, argument: String)
+fn get_letter(_data_ch: &char, argument: String)
 {
     if argument.len() > 1 {
         println!("Argument is of size greater than 0");
