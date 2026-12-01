@@ -89,8 +89,8 @@ fn main()
                 match prev_flag_type {
                     Flag::Strict => state = ParsingStates::IndexSearch,
                     Flag::Excludes => state = ParsingStates::IndexSearch,
-                    Flag::Includes => state = ParsingStates::FlagSearch,
-                    Flag::Absent => state = ParsingStates::FlagSearch,
+                    Flag::Includes => state = println!("Logical error (index not needed)"),
+                    Flag::Absent => state = println!("Logical error (index not needed)"),
                     Flag::Unknown => println!("Unknown flag")
                 }
             },
@@ -112,10 +112,3 @@ fn get_letter(data_ch: &mut char, argument: String)
     let char_vec: Vec<char> = argument.chars().collect();
     *data_ch = char_vec[0];
 }
-
-/* 
-fn get_index(mut data_idx: &usize, argument: &String)
-{
-    data_idx = argument.parse::<usize>().expect("Bruh");
-}
-*/
