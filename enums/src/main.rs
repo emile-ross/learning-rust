@@ -108,13 +108,19 @@ fn main()
 }
 
 
-fn get_letter(_data_ch: &char, argument: String)
+fn get_letter(mut data_ch: &char, argument: String)
 {
     if argument.len() > 1 {
         println!("Argument is of size greater than 0");
     } else {
         println!("You're fine");
     }
+
+    let char_vec: Vec<char> = argument.chars().collect();
+    let ch : char = char_vec[0];
+
+    data_ch = ch;
+
     // TODO set the data_ch to the first letter of the argument
     // *data_ch = argument[0];
 }
