@@ -21,13 +21,20 @@ enum ParsingStates
     ListSearch
 }
 
+enum ParsingModes {
+    WordleAnswer,
+    WordValidation,
+    Undefined
+}
+
 fn main()
 {
     let argv: Vec<String> = std::env::args().collect();
-    let mut state : ParsingStates =  ParsingStates::UndefinedSearch;
+    let mut state : ParsingStates =  ParsingStates::ModeSearch;
+    let mut mode : ParsingModes = ParsingModes::Undefined;
     let mut prev_flag_type : Flag =  Flag::Unknown;
 
-    let data_ch: char = '\0';
+    let mut data_ch: char = '\0';
     let mut data_idx: usize = 0;
 
     for (i, arg) in argv.iter().enumerate()
@@ -37,6 +44,9 @@ fn main()
             ParsingStates::FlagSearch | ParsingStates::ModeSearch => {
                 if arg == "-i" || arg == "--includes"
                 {
+                    if mode == ParsingModes::Undefined
+                        mode = ParsingModes::WordleAnswer
+
                     println!("Includes flag");
                     prev_flag_type = Flag::Excludes;
                     state = ParsingStates::LetterSearch;
@@ -49,12 +59,19 @@ fn main()
                 }
                 else if arg == "-x" || arg == "--strict"
                 {
+                    if mode == ParsingModes::Undefined
+                    {
+                        mode = ParsingModes::WordleAnswer
+                    }
                     println!("Excludes flag");
                     prev_flag_type = Flag::Excludes;
                     state = ParsingStates::LetterSearch;
                 }
                 else if arg == "-x" || arg == "--excludes"
                 {
+                    if mode == ParsingMode::Undefined
+                        mode = ParsingMode::WordleAnswer
+
                     println!("Excludes flag");
                     prev_flag_type = Flag::Excludes;
                     state = ParsingStates::LetterSearch;
@@ -82,13 +99,13 @@ fn main()
 
             }
             ParsingStates::LetterSearch => {
-                get_letter(&data_ch, arg.clone());
+                get_letter(&mut data_ch, arg.clone());
 
                 match prev_flag_type {
                     Flag::Strict => state = ParsingStates::IndexSearch,
                     Flag::Excludes => state = ParsingStates::IndexSearch,
-                    Flag::Includes => ParsingStates::FlagSearch,
-                    Flag::Absent => ParsingStates::FlagSearch,
+                    Flag::Includes => state = ParsingStates::FlagSearch,
+                    Flag::Absent => state = ParsingStates::FlagSearch,
                     Flag::Unknown => println!("Unknown flag")
                 }
             }, 
@@ -97,8 +114,8 @@ fn main()
                 match prev_flag_type {
                     Flag::Strict => state = ParsingStates::IndexSearch,
                     Flag::Excludes => state = ParsingStates::IndexSearch,
-                    Flag::Includes => state = println!("Logical error (index not needed)"),
-                    Flag::Absent => state = println!("Logical error (index not needed)"),
+                    Flag::Includes => println!("Logical error (index not needed)"),
+                    Flag::Absent => println!("Logical error (index not needed)"),
                     Flag::Unknown => println!("Unknown flag")
                 }
             },
@@ -113,6 +130,8 @@ fn main()
         }
         println!("Arg: {} at {}", arg, i);
     }
+
+    println!("index is : {}", data_idx);
 }
 
 fn get_letter(data_ch: &mut char, argument: String)
