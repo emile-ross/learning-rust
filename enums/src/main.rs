@@ -87,10 +87,10 @@ fn main()
             ParsingStates::IndexSearch => { 
                 data_idx = arg.parse::<usize>().expect("Invalid integer");
                 match prev_flag_type {
-                    Flag::Strict => println!("Strict"),
-                    Flag::Excludes => println!("Excludes"),
-                    Flag::Includes => println!("Includes"),
-                    Flag::Absent => println!("Absent"),
+                    Flag::Strict => state = ParsingStates::IndexSearch,
+                    Flag::Excludes => state = ParsingStates::IndexSearch,
+                    Flag::Includes => state = ParsingStates::FlagSearch,
+                    Flag::Absent => state = ParsingStates::FlagSearch,
                     Flag::Unknown => println!("Unknown flag")
                 }
             },
@@ -107,8 +107,7 @@ fn main()
     }
 }
 
-
-fn get_letter(mut data_ch: &char, argument: String)
+fn get_letter(data_ch: &mut char, argument: String)
 {
     if argument.len() > 1 {
         println!("Argument is of size greater than 0");
