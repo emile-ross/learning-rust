@@ -82,7 +82,15 @@ fn main()
 
             }
             ParsingStates::LetterSearch => {
-                get_letter(&data_ch, arg.clone())
+                get_letter(&data_ch, arg.clone());
+
+                match prev_flag_type {
+                    Flag::Strict => state = ParsingStates::IndexSearch,
+                    Flag::Excludes => state = ParsingStates::IndexSearch,
+                    Flag::Includes => ParsingStates::FlagSearch,
+                    Flag::Absent => ParsingStates::FlagSearch,
+                    Flag::Unknown => println!("Unknown flag")
+                }
             }, 
             ParsingStates::IndexSearch => { 
                 data_idx = arg.parse::<usize>().expect("Invalid integer");
