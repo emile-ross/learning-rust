@@ -9,6 +9,7 @@ enum Flag
     Unknown
 }
 
+#[derive(Copy, Clone)]
 enum ParsingStates 
 {
     UndefinedSearch,
@@ -59,7 +60,7 @@ fn main()
                 }
                 else if arg == "-x" || arg == "--strict"
                 {
-                    if mode == ParsingModes::Undefined
+                    if mode as i32 == ParsingModes::Undefined
                     {
                         mode = ParsingModes::WordleAnswer
                     }
@@ -69,8 +70,10 @@ fn main()
                 }
                 else if arg == "-x" || arg == "--excludes"
                 {
-                    if mode == ParsingMode::Undefined
-                        mode = ParsingMode::WordleAnswer
+                    if mode == ParsingModes::Undefined
+                    {
+                        mode = ParsingModes::WordleAnswer
+                    }
 
                     println!("Excludes flag");
                     prev_flag_type = Flag::Excludes;
@@ -123,8 +126,6 @@ fn main()
         
             ParsingStates::ListSearch => {
                 println!("This is the word list: {}", arg);
-            },
-            ParsingStates::ModeSearch => {
             },
             _=> println!("Skip"),
         }
