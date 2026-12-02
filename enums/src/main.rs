@@ -52,13 +52,13 @@ fn main()
                     }
 
                     println!("Includes flag");
-                    prev_flag_type = Flag::Excludes;
+                    prev_flag_type = Flag::Includes;
                     state = ParsingStates::LetterSearch;
                 }
                 else if arg == "-a" || arg == "--absent"
                 {
-                    println!("Excludes flag");
-                    prev_flag_type = Flag::Excludes;
+                    println!("Absent flag");
+                    prev_flag_type = Flag::Absent;
                     state = ParsingStates::LetterSearch;
                 }
                 else if arg == "-x" || arg == "--strict"
@@ -67,8 +67,8 @@ fn main()
                     {
                         mode = ParsingModes::WordleAnswer
                     }
-                    println!("Excludes flag");
-                    prev_flag_type = Flag::Excludes;
+                    println!("Strict flag");
+                    prev_flag_type = Flag::Strict;
                     state = ParsingStates::LetterSearch;
                 }
                 else if arg == "-x" || arg == "--excludes"
@@ -93,6 +93,7 @@ fn main()
                 else if arg == "-v" || arg == "--validate"
                 {
                     state = ParsingStates::WordSearch;
+                    mode = ParsingModes::WordValidation;
                 }
                 else if arg == "--release" || arg == "--version"
                 {
@@ -124,6 +125,7 @@ fn main()
                     Flag::Absent => println!("Logical error (index not needed)"),
                     Flag::Unknown => println!("Unknown flag")
                 }
+                state = ParsingStates::FlagSearch;
             },
             ParsingStates::FlagSearch => println!("Broken logic (state is FlagSearch)\n"), 
         
