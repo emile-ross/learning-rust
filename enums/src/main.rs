@@ -22,6 +22,7 @@ enum ParsingStates
     ListSearch
 }
 
+#[derive(Copy, Clone)]
 enum ParsingModes {
     WordleAnswer,
     WordValidation,
@@ -45,8 +46,10 @@ fn main()
             ParsingStates::FlagSearch | ParsingStates::ModeSearch => {
                 if arg == "-i" || arg == "--includes"
                 {
-                    if mode == ParsingModes::Undefined
+                    if mode as i32 == ParsingModes::Undefined as i32 
+                    {
                         mode = ParsingModes::WordleAnswer
+                    }
 
                     println!("Includes flag");
                     prev_flag_type = Flag::Excludes;
@@ -60,7 +63,7 @@ fn main()
                 }
                 else if arg == "-x" || arg == "--strict"
                 {
-                    if mode as i32 == ParsingModes::Undefined
+                    if mode as i32 == ParsingModes::Undefined as i32
                     {
                         mode = ParsingModes::WordleAnswer
                     }
@@ -70,7 +73,7 @@ fn main()
                 }
                 else if arg == "-x" || arg == "--excludes"
                 {
-                    if mode == ParsingModes::Undefined
+                    if mode as i32 == ParsingModes::Undefined as i32
                     {
                         mode = ParsingModes::WordleAnswer
                     }
