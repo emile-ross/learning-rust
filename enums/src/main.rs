@@ -116,15 +116,9 @@ fn main()
                     Flag::Unknown => println!("Unknown flag")
                 }
             }, 
-            ParsingStates::IndexSearch => { 
-                data_idx = arg.parse::<usize>().expect("Invalid integer");
-                match prev_flag_type {
-                    Flag::Strict => state = ParsingStates::IndexSearch,
-                    Flag::Excludes => state = ParsingStates::IndexSearch,
-                    Flag::Includes => println!("Logical error (index not needed)"),
-                    Flag::Absent => println!("Logical error (index not needed)"),
-                    Flag::Unknown => println!("Unknown flag")
-                }
+            ParsingStates::IndexSearch => {
+                data_idx = arg.parse::<usize>() .expect("Invalid integer");
+            
                 state = ParsingStates::FlagSearch;
             },
             ParsingStates::FlagSearch => println!("Broken logic (state is FlagSearch)\n"), 
