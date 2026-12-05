@@ -12,13 +12,12 @@ int main(void)
 	 * this returns 0 on error
 	 * int a = atoi(str); */
 
-
 	/* safe: */
 	char *endptr;
 	long raw_value = strtol(str, &endptr, 10);
 	if (*endptr != '\0')
 	{
-		fprintf(stderr, "Invalid intege\n");
+		fprintf(stderr, "Invalid integer\n");
 		return 1;
 	}
 
