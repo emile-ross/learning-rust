@@ -1,6 +1,5 @@
 #[derive(Copy, Clone, PartialEq, Eq)]
-enum Flag
-{
+enum Flag {
     Strict,
     Excludes,
     Includes,
@@ -9,8 +8,7 @@ enum Flag
 }
 
 #[derive(Copy, Clone, PartialEq, Eq)]
-enum ParsingStates 
-{
+enum ParsingStates {
     UndefinedSearch,
     FlagSearch,
     LetterSearch,
@@ -45,7 +43,7 @@ fn main()
             ParsingStates::FlagSearch | ParsingStates::ModeSearch => {
                 if arg == "-i" || arg == "--includes"
                 {
-                    if mode as i32 == ParsingModes::Undefined as i32 
+                    if mode == ParsingModes::Undefined
                     {
                         mode = ParsingModes::WordleAnswer
                     }
@@ -62,7 +60,7 @@ fn main()
                 }
                 else if arg == "-s" || arg == "--strict"
                 {
-                    if mode as i32 == ParsingModes::Undefined as i32
+                    if mode == ParsingModes::Undefined
                     {
                         mode = ParsingModes::WordleAnswer
                     }
@@ -80,9 +78,7 @@ fn main()
                     println!("Excludes flag");
                     prev_flag_type = Flag::Excludes;
                     state = ParsingStates::LetterSearch;
-                }
-                else if arg == "-f" || arg == "--file"
-                {
+                } else if arg == "-f" || arg == "--file" {
                     state = ParsingStates::FilenameSearch;
                     todo!("File searching is not implemented");
                 }
@@ -101,10 +97,11 @@ fn main()
                     /* return the version number */
                     println!("wordle-solver version {}", env!("CARGO_PKG_VERSION"));
                     state = ParsingStates::UndefinedSearch;
+                    std::process::exit(0);
                 }
             },
             ParsingStates::UndefinedSearch => {
-
+                println!("UndefinedSearch cannot be matched to a valid action");
             }
             ParsingStates::LetterSearch => {
                 get_letter(&mut data_ch, arg.clone());
@@ -121,6 +118,8 @@ fn main()
                 data_idx = arg.parse::<usize>() .expect("Invalid integer");
             
                 state = ParsingStates::FlagSearch;
+
+                println!("The index: {}", data_idx);
             },
             ParsingStates::FlagSearch => println!("Broken logic (state is FlagSearch)\n"), 
         
