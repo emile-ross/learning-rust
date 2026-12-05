@@ -1,5 +1,4 @@
 all:
-	cargo clean
 	cargo build
 
 clean: 

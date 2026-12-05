@@ -1,5 +1,4 @@
-#[derive(Copy, Clone)]
-
+#[derive(Copy, Clone, PartialEq, Eq)]
 enum Flag
 {
     Strict,
@@ -9,7 +8,7 @@ enum Flag
     Unknown
 }
 
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, PartialEq, Eq)]
 enum ParsingStates 
 {
     UndefinedSearch,
@@ -22,7 +21,7 @@ enum ParsingStates
     ListSearch
 }
 
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, PartialEq, Eq)]
 enum ParsingModes {
     WordleAnswer,
     WordValidation,
@@ -61,7 +60,7 @@ fn main()
                     prev_flag_type = Flag::Absent;
                     state = ParsingStates::LetterSearch;
                 }
-                else if arg == "-x" || arg == "--strict"
+                else if arg == "-s" || arg == "--strict"
                 {
                     if mode as i32 == ParsingModes::Undefined as i32
                     {
@@ -73,7 +72,7 @@ fn main()
                 }
                 else if arg == "-x" || arg == "--excludes"
                 {
-                    if mode as i32 == ParsingModes::Undefined as i32
+                    if mode == ParsingModes::Undefined
                     {
                         mode = ParsingModes::WordleAnswer
                     }
@@ -85,6 +84,7 @@ fn main()
                 else if arg == "-f" || arg == "--file"
                 {
                     state = ParsingStates::FilenameSearch;
+                    todo!("File searching is not implemented");
                 }
                 else if arg == "-w" || arg == "--word-list"
                 {
@@ -94,6 +94,7 @@ fn main()
                 {
                     state = ParsingStates::WordSearch;
                     mode = ParsingModes::WordValidation;
+                    todo!("Word validation is not implemented");
                 }
                 else if arg == "--release" || arg == "--version"
                 {
