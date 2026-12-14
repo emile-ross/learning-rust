@@ -139,3 +139,14 @@ fn get_letter(data_ch: &mut char, argument: String)
     let char_vec: Vec<char> = argument.chars().collect();
     *data_ch = char_vec[0];
 }
+
+fn debug_state_print(state: ParsingStates)
+{
+    let a : mut String = "Nothing".to_string();
+    match state {
+        ParsingStates::ListSearch => ,
+        ParsingStates::FlagSearch => ,
+        ParsingStates::IndexSearch => ,
+        ParsingStates::UndefinedSearch => ,
+    }
+}
