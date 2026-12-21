@@ -25,7 +25,7 @@ fn main()
     println!("{}", input);
 
 
-    parser::get_integer();
+    parsing::get_integer(trimmed_string.to_owned());
 
     /* we could've used unwrap() instead of expect() */
     let br: i32 = trimmed_string.parse::<i32>().expect("Invalid number\n");
