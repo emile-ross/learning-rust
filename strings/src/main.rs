@@ -20,6 +20,16 @@ fn main()
     let last_name : String = "Ross".to_string();
     let item : String = "apples".to_string();
 
-    let new_string = format!("{name} {last_name} bought {num} {item} at {price} dollars\n");
-    print!("{}", new_string);
+    let new_string = format!("{name} {last_name} bought {num} {item} at {price:.2} dollars");
+    print!("new formatted string : \'{}\'\n", new_string);
+    
+    /* third part integer formats */
+    println!("part 3");
+
+    let number : f64 = 3784.1728;
+    let integer : i64 = number as i64;
+
+    println!("default: {number}");
+    println!("with hex {integer:.0x}");
+    println!("with formatted hex {integer:06.0X}");
 }
