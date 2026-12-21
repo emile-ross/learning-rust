@@ -34,13 +34,20 @@ fn main()
 
     /* fourth part
      * based on 'https://doc.rust-lang.org/std/fmt/' */
-
-
     
     let currency = "dollars";
     /* access arguments passed to the format with an index */
     /* {1} accesses the second argument (name) in this particular case */
-    println!("{0} {} bought {4} {5} at {2:.2} {}", name, last_name, price, currency, num , item);
+    println!("{0} {1} bought {4} {5} at {2:.2} {3}", name, last_name, price, currency, num , item);
     
+    /* {} gets the next argument */
+    /* NOTE: might be illegal with some compilers even though the documentation is still
+     * showing this 
+     * replace {} with {2} to run */
+    println!("{3} {1} {} {0}", 'd', 'b', 'c', 'a');
+    
+
+    /* final part (combine everything) */
+    println!("difference in dollars {1:+.2} $\ninteger converted to memory address: {0:#05X}", (integer / 2), price);
 
 }
