@@ -6,15 +6,14 @@ fn main()
     let another_owned_string: String = "world".to_string();
     
     owned_string.push_str(&another_owned_string);
+    /* only owned_string got modified */
     println!("{}", owned_string);
     println!("{}", another_owned_string);
 
 
-
-
     /* second part (String formatting) */
     let num : i8 = 10;
-    let price : f32 = 44.10;
+    let price : f32 = 44.1; /* formated with 2 points of decimal precision */
 
     let name : String = "Emile".to_string();
     let last_name : String = "Ross".to_string();
@@ -32,4 +31,16 @@ fn main()
     println!("default: {number}");
     println!("with hex {integer:.0x}");
     println!("with formatted hex {integer:06.0X}");
+
+    /* fourth part
+     * based on 'https://doc.rust-lang.org/std/fmt/' */
+
+
+    
+    let currency = "dollars";
+    /* access arguments passed to the format with an index */
+    /* {1} accesses the second argument (name) in this particular case */
+    println!("{0} {} bought {4} {5} at {2:.2} {}", name, last_name, price, currency, num , item);
+    
+
 }
