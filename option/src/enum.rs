@@ -1,28 +1,21 @@
 use std::io;
 
-enum gov_type {
-    democracy,
-    monarchy,
-    oligarchy
+enum GovType {
+    Democracy,
+    Monarchy
 }
-
 fn main() {
-    let mut var : Option<gov_type> = None;
+    let mut var : Option<GovType> = None;
+    let cond : Option<bool> = get_input("Type 1 or 0");
 
-    
-
-    let mut cond : Option<bool> = get_input("Type 1 or 0");
-
-    if cond.unwrap() {
-        var = Some(gov_type::democracy);
+    if cond.expect("Failed to convert input to a true/false value") {
+        var = Some(GovType::Democracy);
     } else if true {
-        var = Some(gov_type::monarchy);
+        var = Some(GovType::Monarchy);
     }
-
-
     match var {
-        Some(gov_type::democracy) => println!("Democracy"),
-        Some(gov_type::monarchy) => println!("Monarchy"),
+        Some(GovType::Democracy) => println!("Democracy"),
+        Some(GovType::Monarchy) => println!("Monarchy"),
         _ => println!("Unknown case"),
     }
 }
@@ -34,7 +27,7 @@ fn get_input(prompt : &str) -> Option<bool> {
     stdin.read_line(&mut buffer).expect("failed to read from stdin");
     match buffer.as_str() {
         "1\n" | "yes\n" | "y\n" | "!\n" | "Y\n" => Some(true),  /* returns true */
-        "0\n" | "no\n" | "n\n" | ")\n" | "n\n" => Some(false),  /* returns false */
+        "0\n" | "no\n" | "n\n" | ")\n" | "N\n" => Some(false),  /* returns false */
         _ => None /* returns None if nothing matched */
     }
 }
