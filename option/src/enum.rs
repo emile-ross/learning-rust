@@ -1,8 +1,13 @@
+use std::io;
+
 enum gov_type {
     democracy,
     monarchy,
     oligarchy
 }
+
+
+
 fn main() {
     let var : Option<gov_type> = None;
 
@@ -12,14 +17,23 @@ fn main() {
     stdin.read_line(&mut input_buf).expect("Failed to get input");
 
     let cond : Option<bool> = None;
-    if input_buf == "1\n"
-    {
+    if input_buf == "1\n" {
         cond = Some(true);
-    }
-    else
-    {
+    } else {
         cond = Some(false);
     }
 
 
+    if cond.unwrap() {
+        var = Some(gov_type::democracy);
+    } else if true {
+        var = Some(gov_type::monarchy);
+    }
+
+
+    match var {
+        Some(gov_type::democracy) => println!("Democracy"),
+        Some(gov_type::monarchy) => println!("Monarchy"),
+        _ => println!("Unknown case");
+    }
 }
