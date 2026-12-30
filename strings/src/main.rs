@@ -31,9 +31,19 @@ fn main() {
     let bytes: &[u8] = b"Hello";
 
     /* convert to &str without memory allocation */
-    let normal_string : &str = std::str::from_utf8(bytes).unwrap();
+    let normal_string : &str = std::str::from_utf8(bytes)
+         .expect("Invalid UTF-8 characters");
     println!("{normal_string}");
 
+    /* compare the pointers for the 2 strings */
+    if bytes.as_ptr() == normal_string.as_ptr() {
+        println!("No additional memory was allocated for normal_string");
+        println!("both slices are the same address");
+        println!("normal_string is a reference to \"bytes\"");
+    }
+
+
+    /* print and format bytes slice */
     println!("{:?}", bytes);
 
     return;
