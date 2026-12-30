@@ -14,4 +14,16 @@ fn main() {
     let borrowed_referenec : &str = mutable_str.as_str();
 
     println!("{borrowed_referenec}");
+
+    /* part 2 : Immutability */
+
+
+    let mut mutable_string = "text".to_owned(); /* or .to_string() */
+    /*  ^^^ mut is essential for editing the string (with push) */
+
+    mutable_string.push(' ');   /* append a single character (space) */
+    mutable_string.push_str("modified!");    /* append a string */
+
+    println!("{mutable_string}");
+
 }
