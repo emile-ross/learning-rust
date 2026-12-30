@@ -26,4 +26,15 @@ fn main() {
 
     println!("{mutable_string}");
 
+    /* part 3 : C style strings with O(1) bit operations */
+
+    let bytes: &[u8] = b"Hello";
+
+    /* convert to &str without memory allocation */
+    let normal_string : &str = std::str::from_utf8(bytes).unwrap();
+    println!("{normal_string}");
+
+    println!("{:?}", bytes);
+
+    return;
 }
