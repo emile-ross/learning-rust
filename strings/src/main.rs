@@ -1,3 +1,4 @@
+use std::process::exit;
 fn main() {
     let read_only_str : &str = "Hello World";
 
@@ -40,6 +41,9 @@ fn main() {
         println!("No additional memory was allocated for normal_string");
         println!("both slices are the same address");
         println!("normal_string is a reference to \"bytes\"");
+    } else {
+        println!("memory was allocated");
+        exit(1);
     }
 
 
